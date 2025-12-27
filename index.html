@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Konuşulmayan Hikayeler</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:#0e0e0f;
+}
+
+.phone{
+  max-width:420px;
+  margin:30px auto;
+  background:#0b141a;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,.7);
+}
+
+.header{
+  background:#202c33;
+  color:white;
+  padding:14px;
+  text-align:center;
+  font-weight:600;
+}
+
+.chat{
+  padding:14px;
+  height:70vh;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+
+.msg{
+  max-width:75%;
+  padding:10px 14px;
+  border-radius:16px;
+  margin:6px 0;
+  font-size:15px;
+  line-height:1.4;
+  animation:pop .4s ease forwards;
+  opacity:0;
+}
+
+.me{
+  background:#005c4b;
+  color:white;
+  align-self:flex-end;
+  border-bottom-right-radius:4px;
+}
+
+.time{
+  font-size:11px;
+  opacity:.6;
+  margin-top:4px;
+  text-align:right;
+}
+
+@keyframes pop{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+}
+
+.footer{
+  padding:10px;
+  background:#202c33;
+  text-align:center;
+  color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="header">Gönderilmeyen Mesajlar</div>
+  <div class="chat" id="chat"></div>
+  <div class="footer">Aktif</div>
+</div>
+
+<script>
+const messages = [
+  "Şu an yanımdasın ama seni çok özledim...",
+  "Sadece elini tutmak istiyorum.",
+  "Bazen susmak olgunluk değilmiş.",
+  "Ben susarak kaybettim.",
+  "Hiç seni kırmak istemedim.",
+  "Ama kalbimde hep sendeydi.",
+  "Bu siteyi yapmamın tek nedeni var…",
+  "Hâlâ barışmak için umudum var."
+];
+
+const chat = document.getElementById("chat");
+
+messages.forEach((text, i) => {
+  setTimeout(() => {
+    const msg = document.createElement("div");
+    msg.className = "msg me";
+    msg.innerHTML = `
+      ${text}
+      <div class="time">${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>
+    `;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+  }, i * 1200);
+});
+</script>
+
+</body>
+</html>
